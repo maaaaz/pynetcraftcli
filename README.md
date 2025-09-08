@@ -9,17 +9,18 @@ A simple Python script to interact with Netcraft APIs from CLI.
 Usage
 -----
 ```
-$ python3 pynetcraftcli.py -h
+$ pip install pynetcraftcli 
+$ pynetcraftcli -h
 usage: pynetcraftcli.py [-h] [-k API_KEY] [-a {submit,check}] -i INPUT_FILE [-w WORKERS] [-o OUTPUT] [-oc OUTPUT_CREDITED]
 
-version: 1.1
+version: 1.3
 
 options:
   -h, --help            show this help message and exit
 
 common parameters:
   -k, --api-key API_KEY
-                        API key (could either be provided in the "SECRET_NETCRAFT_API_KEY" env var)
+                        API key (could either be provided in the "SECRET_NETCRAFT_REPORT_MAIL" env var)
   -a, --action {submit,check}
                         Action to do on Netcraft (default 'submit')
   -i, --input-file INPUT_FILE
@@ -37,7 +38,7 @@ common parameters:
 
 Changelog
 ---------
-* version 1.1 - 2025-09-07: Publication on pypi.org
+* version 1.1->1.3 - 2025-09-07: Publication on pypi.org and few fixes
 
 
 Copyright and license

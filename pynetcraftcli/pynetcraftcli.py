@@ -17,14 +17,14 @@ import validators
 import jmespath
 
 # Globals
-VERSION = '1.2'
+VERSION = '1.3'
 
-NETCRAFT_API_KEY_ENV_VAR = 'SECRET_NETCRAFT_API_KEY'
+NETCRAFT_API_REPORT_MAIL_ENV_VAR = 'SECRET_NETCRAFT_REPORT_MAIL'
 
 # Options definition
 parser = argparse.ArgumentParser(description="version: " + VERSION)
 common_group = parser.add_argument_group('common parameters')
-common_group.add_argument('-k', '--api-key', help='API key (could either be provided in the "SECRET_NETCRAFT_API_KEY" env var)', type = str)
+common_group.add_argument('-k', '--api-key', help='API key (could either be provided in the "%s" env var)' % NETCRAFT_API_REPORT_MAIL_ENV_VAR, type = str)
 common_group.add_argument('-a', '--action', help = 'Action to do on Netcraft (default \'submit\')', choices = ['submit', 'check'], type=str.lower, default = 'submit')
 common_group.add_argument('-i', '--input-file', help='Input file (either list of newline-separated FQDN or URL (for reporting) || submission UUID (for checking reports)', required = True)
 
@@ -180,8 +180,8 @@ def main():
     
     api_key = options.api_key
     if not(api_key):
-        if NETCRAFT_API_KEY_ENV_VAR in os.environ:
-            api_key = os.environ[NETCRAFT_API_KEY_ENV_VAR]
+        if NETCRAFT_API_REPORT_MAIL_ENV_VAR in os.environ:
+            api_key = os.environ[NETCRAFT_API_REPORT_MAIL_ENV_VAR]
         else:
             parser.error('[!] No API key has been provided, exiting.')
     options.api_key = api_key
